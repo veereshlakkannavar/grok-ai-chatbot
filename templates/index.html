@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grok AI Multi-Domain Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar: History & Settings -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">G</div>
+        <div>
+          <h1>Grok AI Chatbot</h1>
+          <span class="badge">xAI Grok API</span>
+        </div>
+      </div>
+
+      <button id="newChatBtn" class="btn-primary full-width">+ New Conversation</button>
+
+      <div class="section-label">Domain</div>
+      <select id="domainSelect" class="select-input">
+        <option value="college">College Queries (AITM)</option>
+        <option value="education">Education &amp; Study</option>
+        <option value="healthcare">Healthcare</option>
+        <option value="banking">Banking &amp; Finance</option>
+      </select>
+
+      <div class="section-label">Language (Multilingual)</div>
+      <select id="languageSelect" class="select-input">
+        <option value="English" data-lang="en-US">English</option>
+        <option value="Hindi" data-lang="hi-IN">Hindi (हिन्दी)</option>
+        <option value="Kannada" data-lang="kn-IN">Kannada (ಕನ್ನಡ)</option>
+        <option value="Marathi" data-lang="mr-IN">Marathi (मराठी)</option>
+        <option value="Tamil" data-lang="ta-IN">Tamil (தமிழ்)</option>
+        <option value="Telugu" data-lang="te-IN">Telugu (తెలుగు)</option>
+        <option value="Spanish" data-lang="es-ES">Spanish (Español)</option>
+        <option value="French" data-lang="fr-FR">French (Français)</option>
+      </select>
+
+      <div class="section-label">Grok Model</div>
+      <select id="modelSelect" class="select-input">
+        <option value="grok-3-mini" {% if default_model == 'grok-3-mini' %}selected{% endif %}>grok-3-mini</option>
+        <option value="grok-3" {% if default_model == 'grok-3' %}selected{% endif %}>grok-3</option>
+        <option value="grok-2-latest" {% if default_model == 'grok-2-latest' %}selected{% endif %}>grok-2-latest</option>
+      </select>
+
+      {% if not has_env_key %}
+      <div class="section-label">Grok API Key</div>
+      <input
+        id="apiKeyInput"
+        type="password"
+        class="text-input"
+        placeholder="xai-..."
+        autocomplete="off"
+      />
+      <small class="hint">Stored only in your browser session, or set <code>GROK_API_KEY</code> in <code>.env</code>.</small>
+      {% endif %}
+
+      <div class="section-label">Chat History</div>
+      <div id="historyList" class="history-list"></div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div>
+          <h2 id="activeDomainTitle">College Queries Assistant</h2>
+          <p id="activeDomainSubtitle" class="subtitle">Ask about courses, exams, assignments, or campus life</p>
+        </div>
+        <div class="header-actions">
+          <button id="speakToggleBtn" class="btn-secondary" title="Toggle voice read-aloud">
+            🔊 Voice Output: Off
+          </button>
+          <button id="downloadBtn" class="btn-secondary" title="Download chat transcript">
+            ⬇ Download
+          </button>
+          <button id="clearBtn" class="btn-danger" title="Clear current conversation">
+            🗑 Clear
+          </button>
+        </div>
+      </header>
+
+      <section id="chatMessages" class="chat-messages">
+        <div class="welcome-card">
+          <h3>Welcome to the Grok Multi-Domain AI Chatbot</h3>
+          <p>Select a domain and language on the left, then type or use the microphone to start.</p>
+          <div id="starterPrompts" class="starter-prompts"></div>
+        </div>
+      </section>
+
+      <footer class="chat-input-area">
+        <button id="micBtn" class="btn-icon" title="Voice Input (Speak)">🎤</button>
+        <textarea
+          id="userInput"
+          rows="1"
+          placeholder="Type your message or click 🎤 to speak..."
+        ></textarea>
+        <button id="sendBtn" class="btn-primary">Send</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
